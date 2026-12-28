@@ -1,0 +1,336 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../scripts";
+
+/* Design tokens, taken from the "Style" page of the Figma file. */
+@theme {
+    --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+    --color-lime: #b9ff66;
+    --color-ink: #191a23;
+    --color-ink-soft: #292a32;
+    --color-smoke: #f3f3f3;
+
+    /* Each size grows from the mobile value to the desktop value. */
+    --text-h1: clamp(2.6875rem, 2.313rem + 1.6vw, 3.75rem);
+    --text-h2: clamp(2.25rem, 2.162rem + 0.376vw, 2.5rem);
+    --text-h3: clamp(1.625rem, 1.537rem + 0.376vw, 1.875rem);
+    --text-h4: clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem);
+    --text-body: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+
+    --radius-card: 45px;
+    --radius-control: 14px;
+    --shadow-card: 0 5px 0 0 var(--color-ink);
+    --shadow-lift: 0 10px 0 0 var(--color-ink);
+
+    --default-transition-duration: 250ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 2rem;
+    }
+
+    body {
+        @apply bg-white font-sans text-body leading-[1.28] text-black;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-medium;
+    }
+
+    button, summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--focus, var(--color-ink));
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        * {
+            transition: none !important;
+        }
+    }
+}
+
+/* Page width: 1240px of content, with a margin that shrinks on small screens. */
+@utility container-page {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+}
+
+@utility card {
+    @apply rounded-card border border-ink shadow-card;
+}
+
+@layer components {
+    .section {
+        @apply container-page mt-20 lg:mt-35;
+    }
+
+    .section-header {
+        @apply mb-10 flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-10 lg:mb-20;
+    }
+
+    .section-header h2 {
+        @apply md:shrink-0;
+    }
+
+    .section-header p {
+        @apply max-w-145;
+    }
+
+    /* The highlighted heading. The colour follows each line of text. */
+    .mark {
+        @apply rounded-[7px] box-decoration-clone bg-lime px-[7px] text-black;
+    }
+
+    /* Dark areas use a lime focus ring. */
+    .dark-area {
+        --focus: var(--color-lime);
+        @apply bg-ink text-white;
+    }
+
+    /* Buttons rise on hover and press down on click. The invisible strip below
+       keeps the pointer on the button while it is raised. */
+    .btn {
+        @apply relative inline-flex items-center justify-center rounded-control border border-ink px-6 py-5 text-center text-h4 leading-[1.4] transition after:absolute after:inset-x-0 after:top-full after:h-1.5 motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 md:px-8;
+    }
+
+    .btn-dark {
+        @apply bg-ink text-white hover:bg-lime hover:text-black hover:shadow-[0_4px_0_0_var(--color-ink)] active:shadow-none;
+    }
+
+    .btn-outline {
+        @apply hover:bg-lime hover:shadow-[0_4px_0_0_var(--color-ink)] active:shadow-none;
+    }
+
+    .btn-lime {
+        @apply border-lime bg-lime text-black hover:border-white hover:bg-white hover:shadow-[0_4px_0_0_var(--color-lime)] active:shadow-none;
+    }
+
+    .btn-round {
+        @apply flex size-11 items-center justify-center rounded-full transition enabled:hover:bg-lime enabled:hover:text-ink motion-safe:enabled:active:scale-90 disabled:opacity-30;
+    }
+
+    .icon-link {
+        @apply rounded-full transition motion-safe:hover:scale-115 motion-safe:hover:-rotate-6;
+    }
+
+    /* A line that grows under the text on hover. */
+    .link,
+    .arrow-link > span {
+        background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+        transition: background-size 250ms ease-out;
+    }
+
+    .link,
+    .arrow-link {
+        @variant hover {
+            &,
+            & > span {
+                background-size: 100% 2px;
+            }
+        }
+    }
+
+    .field {
+        @apply w-full rounded-control border border-black bg-white px-7.5 py-4.5 transition hover:shadow-[0_0_0_1px_currentColor] placeholder:text-[#6b6b6b];
+    }
+
+    .field:user-invalid {
+        @apply border-red-700 outline-red-700;
+    }
+
+    .radio {
+        @apply size-7 appearance-none rounded-full border border-black bg-white transition not-checked:hover:shadow-[inset_0_0_0_6px_white,inset_0_0_0_20px_var(--color-lime)] checked:shadow-[inset_0_0_0_6px_white] checked:bg-lime;
+    }
+}
+
+/* "Learn more" links. The link covers its whole card, so all of it can be
+   pressed. The strip below the card stops flicker while the card is raised. */
+.arrow-link {
+    @apply inline-flex items-center gap-4 text-h4 after:absolute after:inset-0 after:-bottom-2.5 after:rounded-card;
+}
+
+.arrow-link > :is(img, svg) {
+    @apply transition;
+}
+
+.arrow-link {
+    @variant hover {
+        & > img {
+            @apply motion-safe:scale-110 motion-safe:rotate-30;
+        }
+
+        & > svg {
+            @apply motion-safe:translate-x-1.5;
+        }
+    }
+}
+
+/* Services: heading and link on the left, illustration on the right.
+   On phones the heading takes the full width. */
+.service-card {
+    @apply card relative grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 whitespace-nowrap md:p-12.5 lg:p-9 xl:p-12.5 transition hover:shadow-lift motion-safe:hover:-translate-y-1.5;
+}
+
+/* The shadow is lime on dark cards, where a dark one would not show. */
+.service-card.dark-area {
+    @apply hover:shadow-[0_10px_0_0_var(--color-lime)];
+}
+
+.service-card h3 {
+    @apply text-h3 leading-[1.28] max-sm:col-span-2;
+}
+
+.service-card .arrow-link {
+    @apply self-end justify-self-start;
+}
+
+.service-art {
+    @apply w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52 lg:w-36 xl:w-52 transition duration-500;
+}
+
+.service-card {
+    @variant hover {
+        .service-art {
+            @apply motion-safe:scale-106 motion-safe:-rotate-2;
+        }
+    }
+}
+
+/* Case studies */
+.study {
+    @apply relative flex flex-col items-start gap-5 py-8 first:pt-0 last:pb-0 lg:flex-1 lg:px-8 lg:py-0 lg:first:ps-0 lg:last:pe-0 xl:px-16;
+}
+
+/* Working process: the open step turns green and its plus becomes a minus.
+   The padding is on the summary, so the whole closed card can be pressed. */
+.step {
+    @apply card bg-smoke transition open:bg-lime;
+}
+
+.step summary {
+    @apply flex list-none items-center gap-3 rounded-card px-4 py-7 sm:px-6 md:gap-6 md:px-15 md:py-10;
+}
+
+.step summary::-webkit-details-marker {
+    display: none;
+}
+
+.step > p {
+    @apply mx-4 border-t border-black py-7 sm:mx-6 md:mx-15 md:pb-10;
+}
+
+.step[open] summary {
+    @apply pb-7;
+}
+
+.step-icon {
+    @apply relative ms-auto size-10 shrink-0 rounded-full border border-ink bg-smoke transition md:size-14.5;
+}
+
+.step:not([open]) {
+    @apply hover:bg-white hover:shadow-lift motion-safe:hover:-translate-y-1;
+}
+
+.step summary {
+    @variant hover {
+        .step-icon {
+            @apply bg-ink text-lime motion-safe:rotate-90;
+        }
+    }
+}
+
+.step[open] summary {
+    @variant hover {
+        .step-icon {
+            rotate: none;
+        }
+    }
+}
+
+.step-icon::before,
+.step-icon::after {
+    content: "";
+    @apply absolute top-1/2 left-1/2 h-1 w-[42%] -translate-1/2 bg-current md:h-1.5;
+}
+
+.step-icon::after {
+    rotate: 90deg;
+}
+
+.step[open] .step-icon::after {
+    display: none;
+}
+
+/* Client logos show their own colours on hover. */
+.client-logo {
+    @apply grayscale transition hover:grayscale-0 motion-safe:hover:scale-108;
+}
+
+/* Team */
+.member {
+    @apply card px-7 py-9 md:px-8.5;
+}
+
+.member-header {
+    @apply flex items-end gap-5 border-b border-black pb-7;
+}
+
+.member-photo {
+    @apply relative isolate flex h-[103px] w-[106px] shrink-0 items-center justify-center pe-2 text-h3 font-medium;
+}
+
+.member-photo::before {
+    content: "";
+    background-image: url("../images/team-shape.svg");
+    @apply absolute inset-0 -z-10 transition duration-500;
+}
+
+.member {
+    @variant hover {
+        .member-photo::before {
+            @apply motion-safe:scale-108 motion-safe:-rotate-8;
+        }
+    }
+}
+
+.member-name {
+    @apply flex grow flex-col self-stretch;
+}
+
+/* Phones show three people until "See all team" is pressed. */
+#team-list:not([data-open]) .member-extra {
+    @apply max-md:hidden;
+}
+
+/* Testimonials: a native scroll area that snaps to the middle slide. */
+.slides {
+    --slide: min(100% - 3rem, 606px);
+    padding-inline: calc((100% - var(--slide)) / 2);
+    scrollbar-width: none;
+    @apply flex snap-x snap-mandatory gap-6 overflow-x-auto md:gap-12.5;
+}
+
+.slides > li {
+    @apply w-full shrink-0 snap-center;
+}
+
+.bubble {
+    @apply relative rounded-card border border-lime p-7 md:px-13 md:py-12;
+}
+
+.bubble::after {
+    content: "";
+    @apply absolute -bottom-[14px] left-16 size-6.5 rotate-45 border-r border-b border-lime bg-ink;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="103" viewBox="0 0 106 103">
+  <g fill="#191A23" transform="translate(56 53)">
+    <ellipse rx="58" ry="27" transform="rotate(45)"/>
+    <ellipse rx="58" ry="27" transform="rotate(-45)"/>
+  </g>
+  <g fill="#B9FF66" transform="translate(50 49)">
+    <ellipse rx="58" ry="27" transform="rotate(45)"/>
+    <ellipse rx="58" ry="27" transform="rotate(-45)"/>
+  </g>
+</svg>
