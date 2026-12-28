@@ -49,7 +49,7 @@ const dots = slides.map((_, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.setAttribute("aria-label", `Review ${index + 1}`);
-    dot.className = "flex size-7 items-center justify-center aria-current:text-lime";
+    dot.className = "flex size-7 items-center justify-center transition hover:text-lime motion-safe:hover:scale-125 aria-current:text-lime";
     dot.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 2 14 0l-2 7 2 7-7-2-7 2 2-7-2-7z"/></svg>';
     dot.addEventListener("click", () => goTo(index));
     return dot;
