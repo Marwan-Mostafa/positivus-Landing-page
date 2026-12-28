@@ -126,7 +126,7 @@
 
 /* Working process: the open step turns green and its plus becomes a minus. */
 .step {
-    @apply card bg-smoke px-5 py-7 transition-colors duration-300 open:bg-lime md:px-15 md:py-10;
+    @apply card bg-smoke px-4 py-7 sm:px-6 transition-colors duration-300 open:bg-lime md:px-15 md:py-10;
 }
 
 .step summary {
