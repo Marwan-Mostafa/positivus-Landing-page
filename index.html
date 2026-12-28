@@ -24,18 +24,18 @@
     <header class="container-page relative z-10 flex items-center justify-between py-6 lg:py-7.5">
         <a href="#main" class="shrink-0"><img src="images/logo-dark.svg" alt="Positivus" width="220" height="36" class="w-36 md:w-45 xl:w-55"></a>
 
-        <button type="button" id="menu-toggle" class="-me-2 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu">
-            <span class="h-0.5 w-6 bg-black"></span>
-            <span class="h-0.5 w-6 bg-black"></span>
-            <span class="h-0.5 w-6 bg-black"></span>
+        <button type="button" id="menu-toggle" class="group -me-2 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+            <span class="h-0.5 w-6 bg-black transition-transform group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45"></span>
+            <span class="h-0.5 w-6 bg-black group-aria-expanded:opacity-0"></span>
+            <span class="h-0.5 w-6 bg-black transition-transform group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45"></span>
         </button>
 
         <nav id="menu" aria-label="Main" class="card absolute inset-x-0 top-full hidden flex-col gap-6 bg-white p-8 text-h4 data-open:flex lg:static lg:flex lg:flex-row lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:p-0 lg:text-body lg:shadow-none xl:gap-10 xl:text-h4">
-            <a class="link" href="#team">About us</a>
-            <a class="link" href="#services">Services</a>
-            <a class="link" href="#case-studies">Use Cases</a>
-            <a class="link" href="#process">Process</a>
-            <a class="link" href="#testimonials">Testimonials</a>
+            <a class="link py-1" href="#team">About us</a>
+            <a class="link py-1" href="#services">Services</a>
+            <a class="link py-1" href="#case-studies">Use Cases</a>
+            <a class="link py-1" href="#process">Process</a>
+            <a class="link py-1" href="#testimonials">Testimonials</a>
             <a class="btn btn-outline lg:max-xl:px-5 lg:max-xl:py-4 lg:max-xl:text-body" href="#contact" data-reason="quote">Request a quote</a>
         </nav>
     </header>
@@ -70,52 +70,52 @@
                 <p>At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:</p>
             </div>
             <ul class="grid gap-8 lg:grid-cols-2 lg:gap-10">
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 bg-smoke">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark">Search engine<br>optimization</span></h3>
-                    <img src="images/services/seo.svg" alt="" width="210" height="170" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about search engine optimization</span></span>
+                <li class="service-card bg-smoke">
+                    <h3><span class="mark">Search engine<br>optimization</span></h3>
+                    <img src="images/services/seo.svg" alt="" width="210" height="170" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about search engine optimization</span></span>
                     </a>
                 </li>
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 bg-lime">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark bg-white">Pay-per-click<br>advertising</span></h3>
-                    <img src="images/services/ppc.svg" alt="" width="210" height="148" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about pay-per-click advertising</span></span>
+                <li class="service-card bg-lime">
+                    <h3><span class="mark bg-white">Pay-per-click<br>advertising</span></h3>
+                    <img src="images/services/ppc.svg" alt="" width="210" height="148" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about pay-per-click advertising</span></span>
                     </a>
                 </li>
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 dark-area">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark bg-white">Social Media<br>Marketing</span></h3>
-                    <img src="images/services/social.svg" alt="" width="209" height="210" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-light.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about social media marketing</span></span>
+                <li class="service-card dark-area">
+                    <h3><span class="mark bg-white">Social Media<br>Marketing</span></h3>
+                    <img src="images/services/social.svg" alt="" width="209" height="210" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-light.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about social media marketing</span></span>
                     </a>
                 </li>
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 bg-smoke">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark">Email<br>Marketing</span></h3>
-                    <img src="images/services/email.svg" alt="" width="210" height="194" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about email marketing</span></span>
+                <li class="service-card bg-smoke">
+                    <h3><span class="mark">Email<br>Marketing</span></h3>
+                    <img src="images/services/email.svg" alt="" width="210" height="194" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about email marketing</span></span>
                     </a>
                 </li>
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 bg-lime">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark bg-white">Content<br>Creation</span></h3>
-                    <img src="images/services/content.svg" alt="" width="210" height="196" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about content creation</span></span>
+                <li class="service-card bg-lime">
+                    <h3><span class="mark bg-white">Content<br>Creation</span></h3>
+                    <img src="images/services/content.svg" alt="" width="210" height="196" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-dark.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about content creation</span></span>
                     </a>
                 </li>
-                <li class="card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 md:p-12.5 dark-area">
-                    <h3 class="text-h3 leading-[1.28] max-sm:col-span-2"><span class="mark">Analytics and<br>Tracking</span></h3>
-                    <img src="images/services/analytics.svg" alt="" width="210" height="170" loading="lazy" class="w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52">
-                    <a href="#contact" class="group flex items-center gap-4 self-end text-h4">
-                        <img src="images/icons/arrow-light.svg" alt="" width="41" height="41" class="transition-transform duration-300 group-hover:rotate-30">
-                        <span class="group-hover:underline max-sm:sr-only">Learn more<span class="sr-only"> about analytics and tracking</span></span>
+                <li class="service-card dark-area">
+                    <h3><span class="mark">Analytics and<br>Tracking</span></h3>
+                    <img src="images/services/analytics.svg" alt="" width="210" height="170" loading="lazy" class="service-art">
+                    <a href="#contact" class="arrow-link">
+                        <img src="images/icons/arrow-light.svg" alt="" width="41" height="41">
+                        <span class="max-sm:sr-only">Learn more<span class="sr-only"> about analytics and tracking</span></span>
                     </a>
                 </li>
             </ul>
@@ -136,25 +136,25 @@
                 <p>Explore Real-Life Examples of Our Proven Digital Marketing Success through Our Case Studies</p>
             </div>
             <ul class="dark-area divide-y divide-white rounded-card p-8 md:p-15 lg:flex lg:divide-x lg:divide-y-0 lg:py-17.5">
-                <li class="flex flex-col items-start gap-5 py-8 first:pt-0 last:pb-0 lg:flex-1 lg:px-16 lg:py-0 lg:first:ps-0 lg:last:pe-0">
+                <li class="study">
                     <p>For a local restaurant, we implemented a targeted PPC campaign that resulted in a 50% increase in website traffic and a 25% increase in sales.</p>
-                    <a href="#contact" class="group inline-flex items-center gap-4 text-h4 text-lime">
-                        <span class="group-hover:underline">Learn more<span class="sr-only"> about the restaurant case study</span></span>
-                        <svg class="transition-transform duration-300 group-hover:translate-x-1" width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
+                    <a href="#contact" class="arrow-link text-lime">
+                        <span>Learn more<span class="sr-only"> about the restaurant case study</span></span>
+                        <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
                     </a>
                 </li>
-                <li class="flex flex-col items-start gap-5 py-8 first:pt-0 last:pb-0 lg:flex-1 lg:px-16 lg:py-0 lg:first:ps-0 lg:last:pe-0">
+                <li class="study">
                     <p>For a B2B software company, we developed an SEO strategy that resulted in a first page ranking for key keywords and a 200% increase in organic traffic.</p>
-                    <a href="#contact" class="group inline-flex items-center gap-4 text-h4 text-lime">
-                        <span class="group-hover:underline">Learn more<span class="sr-only"> about the software company case study</span></span>
-                        <svg class="transition-transform duration-300 group-hover:translate-x-1" width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
+                    <a href="#contact" class="arrow-link text-lime">
+                        <span>Learn more<span class="sr-only"> about the software company case study</span></span>
+                        <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
                     </a>
                 </li>
-                <li class="flex flex-col items-start gap-5 py-8 first:pt-0 last:pb-0 lg:flex-1 lg:px-16 lg:py-0 lg:first:ps-0 lg:last:pe-0">
+                <li class="study">
                     <p>For a national retail chain, we created a social media marketing campaign that increased followers by 25% and generated a 20% increase in online sales.</p>
-                    <a href="#contact" class="group inline-flex items-center gap-4 text-h4 text-lime">
-                        <span class="group-hover:underline">Learn more<span class="sr-only"> about the retail chain case study</span></span>
-                        <svg class="transition-transform duration-300 group-hover:translate-x-1" width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
+                    <a href="#contact" class="arrow-link text-lime">
+                        <span>Learn more<span class="sr-only"> about the retail chain case study</span></span>
+                        <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15 19.3 5M6.3 1.5l13 3.5-3.5 13"/></svg>
                     </a>
                 </li>
             </ul>
@@ -222,11 +222,11 @@
                 <h2 class="text-h2"><span class="mark">Team</span></h2>
                 <p class="md:max-w-118">Meet the skilled and experienced team behind our successful digital marketing strategies</p>
             </div>
-            <ul id="team-list" class="group grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-                <li class="card px-7 py-9 md:px-8.5">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">JS</span>
-                        <div class="flex grow flex-col self-stretch">
+            <ul id="team-list" class="grid gap-8 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
+                <li class="member">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">JS</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="John Smith on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">John Smith</h3>
                             <p class="leading-tight">CEO and Founder</p>
@@ -234,10 +234,10 @@
                     </div>
                     <p class="mt-7">10+ years of experience in digital marketing. Expertise in SEO, PPC, and content strategy</p>
                 </li>
-                <li class="card px-7 py-9 md:px-8.5">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">JD</span>
-                        <div class="flex grow flex-col self-stretch">
+                <li class="member">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">JD</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="Jane Doe on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">Jane Doe</h3>
                             <p class="leading-tight">Director of Operations</p>
@@ -245,10 +245,10 @@
                     </div>
                     <p class="mt-7">7+ years of experience in project management and team leadership. Strong organizational and communication skills</p>
                 </li>
-                <li class="card px-7 py-9 md:px-8.5">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">MB</span>
-                        <div class="flex grow flex-col self-stretch">
+                <li class="member">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">MB</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="Michael Brown on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">Michael Brown</h3>
                             <p class="leading-tight">Senior SEO Specialist</p>
@@ -256,10 +256,10 @@
                     </div>
                     <p class="mt-7">5+ years of experience in SEO and content creation. Proficient in keyword research and on-page optimization</p>
                 </li>
-                <li class="card px-7 py-9 md:px-8.5 max-md:hidden max-md:group-data-open:block">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">EJ</span>
-                        <div class="flex grow flex-col self-stretch">
+                <li class="member member-extra">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">EJ</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="Emily Johnson on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">Emily Johnson</h3>
                             <p class="leading-tight">PPC Manager</p>
@@ -267,10 +267,10 @@
                     </div>
                     <p class="mt-7">3+ years of experience in paid search advertising. Skilled in campaign management and performance analysis</p>
                 </li>
-                <li class="card px-7 py-9 md:px-8.5 max-md:hidden max-md:group-data-open:block">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">BW</span>
-                        <div class="flex grow flex-col self-stretch">
+                <li class="member member-extra">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">BW</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="Brian Williams on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">Brian Williams</h3>
                             <p class="leading-tight">Social Media Specialist</p>
@@ -278,10 +278,10 @@
                     </div>
                     <p class="mt-7">4+ years of experience in social media marketing. Proficient in creating and scheduling content, analyzing metrics, and building engagement</p>
                 </li>
-                <li class="card px-7 py-9 md:px-8.5 max-md:hidden max-md:group-data-open:block">
-                    <div class="flex items-end gap-5 border-b border-black pb-7">
-                        <span class="flex h-[103px] w-[106px] shrink-0 items-center justify-center bg-[url(../images/team-shape.svg)] pe-2 text-h3 font-medium" aria-hidden="true">SK</span>
-                        <div class="flex grow flex-col self-stretch">
+                <li class="member member-extra">
+                    <div class="member-header">
+                        <span class="member-photo" aria-hidden="true">SK</span>
+                        <div class="member-name">
                             <a href="https://www.linkedin.com/" class="self-end rounded-full"><img src="images/icons/linkedin-lime.svg" alt="Sarah Kim on LinkedIn" width="34" height="34"></a>
                             <h3 class="mt-auto text-h4">Sarah Kim</h3>
                             <p class="leading-tight">Content Creator</p>
@@ -300,7 +300,7 @@
             </div>
             <div class="dark-area overflow-hidden rounded-card py-12 md:py-21">
                 <ul id="slides" class="slides" tabindex="0" aria-label="Client reviews">
-                    <li aria-label="1 of 5">
+                    <li>
                         <figure>
                             <blockquote class="bubble">“We have been working with Positivus for the past year and have seen a significant increase in website traffic and leads as a result of their efforts. The team is professional, responsive, and truly cares about the success of our business. We highly recommend Positivus to any company looking to grow their online presence.”</blockquote>
                             <figcaption class="mt-10 ps-14 md:ps-20">
@@ -309,7 +309,7 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li aria-label="2 of 5">
+                    <li>
                         <figure>
                             <blockquote class="bubble">“The new SEO plan was clear from the first day. We always knew what was being done and why, and our main pages now bring in customers every week.”</blockquote>
                             <figcaption class="mt-10 ps-14 md:ps-20">
@@ -318,7 +318,7 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li aria-label="3 of 5">
+                    <li>
                         <figure>
                             <blockquote class="bubble">“Positivus rebuilt our ad campaigns and cut the waste. We spend the same budget as before, and we get far better enquiries for it.”</blockquote>
                             <figcaption class="mt-10 ps-14 md:ps-20">
@@ -327,7 +327,7 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li aria-label="4 of 5">
+                    <li>
                         <figure>
                             <blockquote class="bubble">“Their content team understood our voice quickly. The articles sound like us, and our readers stay longer on the site.”</blockquote>
                             <figcaption class="mt-10 ps-14 md:ps-20">
@@ -336,7 +336,7 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li aria-label="5 of 5">
+                    <li>
                         <figure>
                             <blockquote class="bubble">“The monthly reports are short and honest. When something did not work, they told us and changed it straight away.”</blockquote>
                             <figcaption class="mt-10 ps-14 md:ps-20">
@@ -364,7 +364,7 @@
                 <p class="md:max-w-81">Connect with Us: Let’s Discuss Your Digital Marketing Needs</p>
             </div>
             <div class="relative overflow-hidden rounded-card bg-smoke p-8 md:p-15 lg:px-25">
-                <form id="contact-form" class="grid gap-6 lg:max-w-139">
+                <form id="contact-form" class="grid gap-6 xl:max-w-139">
                     <fieldset class="mb-4 flex flex-wrap gap-x-9 gap-y-4">
                         <legend class="sr-only">Reason</legend>
                         <label class="flex cursor-pointer items-center gap-3.5"><input class="radio" type="radio" name="reason" value="hi" checked> Say Hi</label>
@@ -376,7 +376,7 @@
                     <button class="btn btn-dark mt-4">Send Message</button>
                     <p role="status"></p>
                 </form>
-                <img src="images/contact.svg" alt="" width="692" height="649" loading="lazy" class="absolute top-1/2 left-[calc(100%-366px)] hidden max-w-none -translate-y-1/2 lg:block">
+                <img src="images/contact.svg" alt="" width="692" height="649" loading="lazy" class="absolute top-1/2 left-[calc(100%-366px)] hidden max-w-none -translate-y-1/2 xl:block">
             </div>
         </section>
     </main>
@@ -384,12 +384,12 @@
     <footer class="section dark-area rounded-t-card px-7 pt-12 pb-10 md:px-15 md:pt-14 md:pb-12">
         <div class="flex flex-col items-center justify-between gap-9 lg:flex-row">
             <img src="images/logo-light.svg" alt="Positivus" width="180" height="29">
-            <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-10 gap-y-4 underline underline-offset-2">
-                <a class="hover:text-lime" href="#team">About us</a>
-                <a class="hover:text-lime" href="#services">Services</a>
-                <a class="hover:text-lime" href="#case-studies">Use Cases</a>
-                <a class="hover:text-lime" href="#process">Process</a>
-                <a class="hover:text-lime" href="#testimonials">Testimonials</a>
+            <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-10 gap-y-3 underline lg:gap-x-4 xl:gap-x-10 underline-offset-2">
+                <a class="py-1 hover:text-lime" href="#team">About us</a>
+                <a class="py-1 hover:text-lime" href="#services">Services</a>
+                <a class="py-1 hover:text-lime" href="#case-studies">Use Cases</a>
+                <a class="py-1 hover:text-lime" href="#process">Process</a>
+                <a class="py-1 hover:text-lime" href="#testimonials">Testimonials</a>
             </nav>
             <div class="flex gap-5">
                 <a class="rounded-full" href="https://www.linkedin.com/"><img src="images/icons/linkedin.svg" alt="LinkedIn" width="30" height="30"></a>

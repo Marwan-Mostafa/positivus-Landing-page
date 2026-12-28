@@ -76,6 +76,10 @@
         @apply mb-10 flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-10 lg:mb-20;
     }
 
+    .section-header h2 {
+        @apply md:shrink-0;
+    }
+
     .section-header p {
         @apply max-w-145;
     }
@@ -92,7 +96,7 @@
     }
 
     .btn {
-        @apply inline-flex items-center justify-center rounded-control border border-ink px-6 py-5 text-center md:px-8 text-h4 leading-[1.4] transition-colors duration-300;
+        @apply inline-flex items-center justify-center rounded-control border border-ink px-6 py-5 text-center text-h4 leading-[1.4] transition-colors duration-300 md:px-8;
     }
 
     .btn-dark {
@@ -124,9 +128,49 @@
     }
 }
 
+/* "Learn more" links: the text is underlined and the arrow moves on hover. */
+.arrow-link {
+    @apply inline-flex items-center gap-4 text-h4 hover:underline;
+}
+
+.arrow-link > :is(img, svg) {
+    @apply transition-transform duration-300;
+}
+
+.arrow-link:hover > img {
+    rotate: 30deg;
+}
+
+.arrow-link:hover > svg {
+    translate: 4px 0;
+}
+
+/* Services: heading and link on the left, illustration on the right.
+   On phones the heading takes the full width. */
+.service-card {
+    @apply card grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 p-7 whitespace-nowrap md:p-12.5 lg:p-9 xl:p-12.5;
+}
+
+.service-card h3 {
+    @apply text-h3 leading-[1.28] max-sm:col-span-2;
+}
+
+.service-card .arrow-link {
+    @apply self-end justify-self-start;
+}
+
+.service-art {
+    @apply w-36 self-center max-sm:order-1 sm:row-span-2 sm:w-52 lg:w-36 xl:w-52;
+}
+
+/* Case studies */
+.study {
+    @apply flex flex-col items-start gap-5 py-8 first:pt-0 last:pb-0 lg:flex-1 lg:px-8 lg:py-0 lg:first:ps-0 lg:last:pe-0 xl:px-16;
+}
+
 /* Working process: the open step turns green and its plus becomes a minus. */
 .step {
-    @apply card bg-smoke px-4 py-7 sm:px-6 transition-colors duration-300 open:bg-lime md:px-15 md:py-10;
+    @apply card bg-smoke px-4 py-7 transition-colors duration-300 open:bg-lime sm:px-6 md:px-15 md:py-10;
 }
 
 .step summary {
@@ -153,6 +197,29 @@
 
 .step[open] .step-icon::after {
     display: none;
+}
+
+/* Team */
+.member {
+    @apply card px-7 py-9 md:px-8.5;
+}
+
+.member-header {
+    @apply flex items-end gap-5 border-b border-black pb-7;
+}
+
+.member-photo {
+    background-image: url("../images/team-shape.svg");
+    @apply flex h-[103px] w-[106px] shrink-0 items-center justify-center pe-2 text-h3 font-medium;
+}
+
+.member-name {
+    @apply flex grow flex-col self-stretch;
+}
+
+/* Phones show three people until "See all team" is pressed. */
+#team-list:not([data-open]) .member-extra {
+    @apply max-md:hidden;
 }
 
 /* Testimonials: a native scroll area that snaps to the middle slide. */

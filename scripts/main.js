@@ -20,6 +20,7 @@ document.addEventListener("keydown", (event) => {
 /* "See all team" on phones */
 $("#team-toggle").addEventListener("click", ({ currentTarget }) => {
     $("#team-list").toggleAttribute("data-open", true);
+    $(".member-extra a").focus();
     currentTarget.remove();
 });
 
@@ -37,16 +38,17 @@ const previous = $("#slide-prev");
 const next = $("#slide-next");
 let current = 0;
 
+const slideWidth = () => slides[1].offsetLeft - slides[0].offsetLeft;
+
 const goTo = (index) => {
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const step = slides[1].offsetLeft - slides[0].offsetLeft;
-    track.scrollTo({ left: index * step, behavior: reduceMotion ? "auto" : "smooth" });
+    track.scrollTo({ left: index * slideWidth(), behavior: reduceMotion ? "auto" : "smooth" });
 };
 
 const dots = slides.map((_, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
-    dot.ariaLabel = `Review ${index + 1}`;
+    dot.setAttribute("aria-label", `Review ${index + 1}`);
     dot.className = "flex size-7 items-center justify-center aria-current:text-lime";
     dot.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 2 14 0l-2 7 2 7-7-2-7 2 2-7-2-7z"/></svg>';
     dot.addEventListener("click", () => goTo(index));
@@ -55,8 +57,7 @@ const dots = slides.map((_, index) => {
 $("#slide-dots").append(...dots);
 
 const showCurrent = () => {
-    const step = slides[1].offsetLeft - slides[0].offsetLeft;
-    current = Math.round(track.scrollLeft / step);
+    current = Math.round(track.scrollLeft / slideWidth());
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     dots.forEach((dot, index) => dot.setAttribute("aria-current", index === current));
