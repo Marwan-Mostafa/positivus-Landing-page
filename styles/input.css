@@ -1,0 +1,177 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../scripts";
+
+/* Design tokens, taken from the "Style" page of the Figma file. */
+@theme {
+    --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+    --color-lime: #b9ff66;
+    --color-ink: #191a23;
+    --color-ink-soft: #292a32;
+    --color-smoke: #f3f3f3;
+
+    /* Each size grows from the mobile value to the desktop value. */
+    --text-h1: clamp(2.6875rem, 2.313rem + 1.6vw, 3.75rem);
+    --text-h2: clamp(2.25rem, 2.162rem + 0.376vw, 2.5rem);
+    --text-h3: clamp(1.625rem, 1.537rem + 0.376vw, 1.875rem);
+    --text-h4: clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem);
+    --text-body: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+
+    --radius-card: 45px;
+    --radius-control: 14px;
+    --shadow-card: 0 5px 0 0 var(--color-ink);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 2rem;
+    }
+
+    body {
+        @apply bg-white font-sans text-body leading-[1.28] text-black;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-medium;
+    }
+
+    button, summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--focus, var(--color-ink));
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        * {
+            transition: none !important;
+        }
+    }
+}
+
+/* Page width: 1240px of content, with a margin that shrinks on small screens. */
+@utility container-page {
+    width: min(100% - 2.5rem, 1240px);
+    margin-inline: auto;
+}
+
+@utility card {
+    @apply rounded-card border border-ink shadow-card;
+}
+
+@layer components {
+    .section {
+        @apply container-page mt-20 lg:mt-35;
+    }
+
+    .section-header {
+        @apply mb-10 flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-10 lg:mb-20;
+    }
+
+    .section-header p {
+        @apply max-w-145;
+    }
+
+    /* The highlighted heading. The colour follows each line of text. */
+    .mark {
+        @apply rounded-[7px] box-decoration-clone bg-lime px-[7px] text-black;
+    }
+
+    /* Dark areas use a lime focus ring. */
+    .dark-area {
+        --focus: var(--color-lime);
+        @apply bg-ink text-white;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center rounded-control border border-ink px-6 py-5 text-center md:px-8 text-h4 leading-[1.4] transition-colors duration-300;
+    }
+
+    .btn-dark {
+        @apply bg-ink text-white hover:bg-lime hover:text-black;
+    }
+
+    .btn-outline {
+        @apply hover:bg-ink hover:text-white;
+    }
+
+    .btn-lime {
+        @apply border-lime bg-lime text-black hover:border-white hover:bg-white;
+    }
+
+    .link {
+        @apply underline-offset-4 hover:underline;
+    }
+
+    .field {
+        @apply w-full rounded-control border border-black bg-white px-7.5 py-4.5 placeholder:text-[#6b6b6b];
+    }
+
+    .field:user-invalid {
+        @apply border-red-700 outline-red-700;
+    }
+
+    .radio {
+        @apply size-7 appearance-none rounded-full border border-black bg-white checked:shadow-[inset_0_0_0_6px_white] checked:bg-lime;
+    }
+}
+
+/* Working process: the open step turns green and its plus becomes a minus. */
+.step {
+    @apply card bg-smoke px-5 py-7 transition-colors duration-300 open:bg-lime md:px-15 md:py-10;
+}
+
+.step summary {
+    @apply flex list-none items-center gap-3 md:gap-6;
+}
+
+.step summary::-webkit-details-marker {
+    display: none;
+}
+
+.step-icon {
+    @apply relative ms-auto size-10 shrink-0 rounded-full border border-ink bg-smoke md:size-14.5;
+}
+
+.step-icon::before,
+.step-icon::after {
+    content: "";
+    @apply absolute top-1/2 left-1/2 h-1 w-[42%] -translate-1/2 bg-ink md:h-1.5;
+}
+
+.step-icon::after {
+    rotate: 90deg;
+}
+
+.step[open] .step-icon::after {
+    display: none;
+}
+
+/* Testimonials: a native scroll area that snaps to the middle slide. */
+.slides {
+    --slide: min(100% - 3rem, 606px);
+    padding-inline: calc((100% - var(--slide)) / 2);
+    scrollbar-width: none;
+    @apply flex snap-x snap-mandatory gap-6 overflow-x-auto md:gap-12.5;
+}
+
+.slides > li {
+    @apply w-full shrink-0 snap-center;
+}
+
+.bubble {
+    @apply relative rounded-card border border-lime p-7 md:px-13 md:py-12;
+}
+
+.bubble::after {
+    content: "";
+    @apply absolute -bottom-[14px] left-16 size-6.5 rotate-45 border-r border-b border-lime bg-ink;
+}
